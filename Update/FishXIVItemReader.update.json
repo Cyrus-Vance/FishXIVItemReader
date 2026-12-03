@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "plugin": "FishXIVItemReader",
-  "version": "0.0.0.22",
-  "downloadUrl": "https://github.com/Cyrus-Vance/FishXIVItemReader/releases/download/v0.0.0.22/FishXIVItemReader-v0.0.0.22.zip",
-  "fileName": "FishXIVItemReader-v0.0.0.22.zip",
-  "sha256": "64f9a45653247105eff885a8ce21a3ce383731c35b8ec020bdf47da8269f26fd",
-  "releasePageUrl": "https://github.com/Cyrus-Vance/FishXIVItemReader/releases/tag/v0.0.0.22",
-  "publishedAt": "2026-12-03T05:58:58.9525935+00:00",
-  "notes": "FishXIVItemReader 0.0.0.22"
+  "version": "0.0.0.23",
+  "downloadUrl": "https://github.com/Cyrus-Vance/FishXIVItemReader/releases/download/v0.0.0.23/FishXIVItemReader-v0.0.0.23.zip",
+  "fileName": "FishXIVItemReader-v0.0.0.23.zip",
+  "sha256": "2a2f81a7211fcec66d3c48662150c80e694bc31e2bd7d305b6678bf2fb1a9873",
+  "releasePageUrl": "https://github.com/Cyrus-Vance/FishXIVItemReader/releases/tag/v0.0.0.23",
+  "publishedAt": "2026-12-03T06:02:26.4271807+00:00",
+  "notes": "FishXIVItemReader 0.0.0.23"
 }
