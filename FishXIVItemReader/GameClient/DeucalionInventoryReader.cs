@@ -294,7 +294,10 @@ namespace FishXIVItemReader.GameClient
             bool includeArmoryChest,
             bool includeEquippedItems)
         {
-            var result = new HashSet<uint>(PlayerInventoryTypes);
+            var result = new HashSet<uint>(PlayerInventoryTypes)
+            {
+                (uint)ClientInventoryType.Crystals
+            };
 
             if (includeEquippedItems)
             {

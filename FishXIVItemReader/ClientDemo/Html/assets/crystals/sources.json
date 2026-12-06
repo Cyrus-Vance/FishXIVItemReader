@@ -1,0 +1,221 @@
+{
+  "gameVersion": "2026.11.25.0000.0000",
+  "assets": [
+    {
+      "file": "element-fire.png",
+      "source": "ui/uld/Inventory_hr1.tex",
+      "crop": [
+        0,
+        0,
+        80,
+        64
+      ],
+      "uld": "ui/uld/Inventory.uld",
+      "partsId": 7
+    },
+    {
+      "file": "element-wind.png",
+      "source": "ui/uld/Inventory_hr1.tex",
+      "crop": [
+        0,
+        64,
+        80,
+        64
+      ],
+      "uld": "ui/uld/Inventory.uld",
+      "partsId": 7
+    },
+    {
+      "file": "element-lightning.png",
+      "source": "ui/uld/Inventory_hr1.tex",
+      "crop": [
+        0,
+        128,
+        80,
+        64
+      ],
+      "uld": "ui/uld/Inventory.uld",
+      "partsId": 7
+    },
+    {
+      "file": "element-ice.png",
+      "source": "ui/uld/Inventory_hr1.tex",
+      "crop": [
+        0,
+        192,
+        80,
+        64
+      ],
+      "uld": "ui/uld/Inventory.uld",
+      "partsId": 7
+    },
+    {
+      "file": "element-earth.png",
+      "source": "ui/uld/Inventory_hr1.tex",
+      "crop": [
+        0,
+        256,
+        80,
+        64
+      ],
+      "uld": "ui/uld/Inventory.uld",
+      "partsId": 7
+    },
+    {
+      "file": "element-water.png",
+      "source": "ui/uld/Inventory_hr1.tex",
+      "crop": [
+        0,
+        320,
+        80,
+        64
+      ],
+      "uld": "ui/uld/Inventory.uld",
+      "partsId": 7
+    },
+    {
+      "file": "grade-shard.png",
+      "source": "ui/uld/Inventory_hr1.tex",
+      "crop": [
+        80,
+        0,
+        96,
+        96
+      ],
+      "uld": "ui/uld/Inventory.uld",
+      "partsId": 7
+    },
+    {
+      "file": "grade-crystal.png",
+      "source": "ui/uld/Inventory_hr1.tex",
+      "crop": [
+        80,
+        96,
+        96,
+        96
+      ],
+      "uld": "ui/uld/Inventory.uld",
+      "partsId": 7
+    },
+    {
+      "file": "grade-cluster.png",
+      "source": "ui/uld/Inventory_hr1.tex",
+      "crop": [
+        80,
+        192,
+        96,
+        96
+      ],
+      "uld": "ui/uld/Inventory.uld",
+      "partsId": 7
+    },
+    {
+      "file": "item-2.png",
+      "source": "ui/icon/020000/020001_hr1.tex",
+      "itemId": 2,
+      "iconId": 20001
+    },
+    {
+      "file": "item-3.png",
+      "source": "ui/icon/020000/020003_hr1.tex",
+      "itemId": 3,
+      "iconId": 20003
+    },
+    {
+      "file": "item-4.png",
+      "source": "ui/icon/020000/020004_hr1.tex",
+      "itemId": 4,
+      "iconId": 20004
+    },
+    {
+      "file": "item-5.png",
+      "source": "ui/icon/020000/020006_hr1.tex",
+      "itemId": 5,
+      "iconId": 20006
+    },
+    {
+      "file": "item-6.png",
+      "source": "ui/icon/020000/020005_hr1.tex",
+      "itemId": 6,
+      "iconId": 20005
+    },
+    {
+      "file": "item-7.png",
+      "source": "ui/icon/020000/020002_hr1.tex",
+      "itemId": 7,
+      "iconId": 20002
+    },
+    {
+      "file": "item-8.png",
+      "source": "ui/icon/020000/020007_hr1.tex",
+      "itemId": 8,
+      "iconId": 20007
+    },
+    {
+      "file": "item-9.png",
+      "source": "ui/icon/020000/020009_hr1.tex",
+      "itemId": 9,
+      "iconId": 20009
+    },
+    {
+      "file": "item-10.png",
+      "source": "ui/icon/020000/020010_hr1.tex",
+      "itemId": 10,
+      "iconId": 20010
+    },
+    {
+      "file": "item-11.png",
+      "source": "ui/icon/020000/020012_hr1.tex",
+      "itemId": 11,
+      "iconId": 20012
+    },
+    {
+      "file": "item-12.png",
+      "source": "ui/icon/020000/020011_hr1.tex",
+      "itemId": 12,
+      "iconId": 20011
+    },
+    {
+      "file": "item-13.png",
+      "source": "ui/icon/020000/020008_hr1.tex",
+      "itemId": 13,
+      "iconId": 20008
+    },
+    {
+      "file": "item-14.png",
+      "source": "ui/icon/020000/020013_hr1.tex",
+      "itemId": 14,
+      "iconId": 20013
+    },
+    {
+      "file": "item-15.png",
+      "source": "ui/icon/020000/020015_hr1.tex",
+      "itemId": 15,
+      "iconId": 20015
+    },
+    {
+      "file": "item-16.png",
+      "source": "ui/icon/020000/020016_hr1.tex",
+      "itemId": 16,
+      "iconId": 20016
+    },
+    {
+      "file": "item-17.png",
+      "source": "ui/icon/020000/020018_hr1.tex",
+      "itemId": 17,
+      "iconId": 20018
+    },
+    {
+      "file": "item-18.png",
+      "source": "ui/icon/020000/020017_hr1.tex",
+      "itemId": 18,
+      "iconId": 20017
+    },
+    {
+      "file": "item-19.png",
+      "source": "ui/icon/020000/020014_hr1.tex",
+      "itemId": 19,
+      "iconId": 20014
+    }
+  ]
+}

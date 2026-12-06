@@ -291,7 +291,7 @@
 
     .bag-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
     }
 
@@ -345,6 +345,77 @@
       grid-template-columns: repeat(5, 54px);
       grid-auto-rows: 54px;
       gap: 6px;
+    }
+
+    .crystal-table {
+      width: calc(100% + 12px);
+      margin: -8px -6px 0;
+      table-layout: fixed;
+      border-spacing: 6px 8px;
+    }
+
+    .crystal-table th {
+      padding: 0;
+      font-weight: normal;
+    }
+
+    .crystal-table th:first-child {
+      width: 40px;
+    }
+
+    .crystal-table thead th {
+      height: 60px;
+      vertical-align: bottom;
+    }
+
+    .crystal-table td {
+      padding: 0;
+    }
+
+    .crystal-grade-icon {
+      display: block;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto;
+    }
+
+    .crystal-element-icon {
+      display: block;
+      width: 40px;
+      height: 32px;
+    }
+
+    .crystal-quantity {
+      display: block;
+      width: 100%;
+      min-height: 38px;
+      padding: 3px 5px;
+      border: 1px solid #536674;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #354653, #202e3a 58%, #283b4a);
+      box-shadow: inset 0 1px 1px #74869566, 0 2px 3px #0006;
+      color: #edf4fa;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 22px;
+      font-variant-numeric: tabular-nums;
+      line-height: 30px;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .crystal-quantity.selected,
+    .crystal-quantity.selected:hover {
+      border-color: #d3b65a;
+      box-shadow: inset 0 0 0 1px #d3b65a66, 0 0 5px #d3b65a33;
+    }
+
+    .crystal-quantity:disabled {
+      color: #7c8b98;
+      cursor: default;
+    }
+
+    .crystal-quantity.filtered-out {
+      opacity: .2;
     }
 
     .inventory-slot {
@@ -649,6 +720,20 @@
     const defaultWsUrl = "ws://127.0.0.1:17814/inventory";
     const CMD_TYPE_PING = 1;
     const CMD_TYPE_INVENTORY_SNAPSHOT = 2;
+    const crystalContainerId = 2001;
+    const crystalElements = [
+      { key: "fire", label: "火", itemId: 2 },
+      { key: "ice", label: "冰", itemId: 3 },
+      { key: "wind", label: "风", itemId: 4 },
+      { key: "earth", label: "土", itemId: 5 },
+      { key: "lightning", label: "雷", itemId: 6 },
+      { key: "water", label: "水", itemId: 7 }
+    ];
+    const crystalGrades = [
+      { key: "shard", label: "碎晶", offset: 0 },
+      { key: "crystal", label: "水晶", offset: 6 },
+      { key: "cluster", label: "晶簇", offset: 12 }
+    ];
     const state = {
       socket: null,
       reconnectTimer: 0,
@@ -842,11 +927,12 @@
       const tabs = [
         { key: 0, label: "1" },
         { key: 1, label: "2" },
-        { key: 2, label: "特殊" },
-        { key: 3, label: "全部" }
+        { key: 2, label: "水晶" },
+        { key: 3, label: "特殊" },
+        { key: 4, label: "全部" }
       ];
       elements.bagTabs.innerHTML = tabs.map(tab =>
-        `<button type="button" class="${state.activeTab === tab.key ? "bag-tab active" : "bag-tab"}" data-tab="${tab.key}">${tab.label}</button>`
+        `<button type="button" role="tab" aria-selected="${state.activeTab === tab.key}" class="${state.activeTab === tab.key ? "bag-tab active" : "bag-tab"}" data-tab="${tab.key}">${tab.label}</button>`
       ).join("");
       elements.bagTabs.querySelectorAll("button").forEach(button => {
         button.addEventListener("click", () => {
@@ -863,6 +949,7 @@
       }
 
       elements.bagBoard.innerHTML = containerIds.map(containerId => {
+        if (containerId === crystalContainerId) return renderCrystals();
         const slots = slotsForContainer(containerId);
         const itemCount = currentItems().filter(item => Number(item.containerId) === containerId).length;
         let html = `<section class="bag-container" aria-label="${escapeHtml(containerLabel(containerId))}">
@@ -876,12 +963,36 @@
         return html;
       }).join("");
 
-      elements.bagBoard.querySelectorAll(".inventory-slot").forEach(button => {
+      elements.bagBoard.querySelectorAll(".inventory-slot, .crystal-quantity:not(:disabled)").forEach(button => {
         button.addEventListener("click", () => {
           state.selectedKey = button.dataset.key || "";
           render();
         });
       });
+    }
+
+    function renderCrystals() {
+      const items = currentItems().filter(item => Number(item.containerId) === crystalContainerId);
+      const columns = crystalGrades.map(grade =>
+        `<th scope="col" aria-label="${grade.label}" title="${grade.label}"><img class="crystal-grade-icon" src="assets/crystals/grade-${grade.key}.png" alt="${grade.label}"></th>`
+      ).join("");
+      const rows = crystalElements.map(element => {
+        const quantities = crystalGrades.map(grade => {
+          const itemId = element.itemId + grade.offset;
+          const item = items.find(candidate => Number(candidate.itemId) === itemId);
+          const quantity = item ? Number(item.quantity) : 0;
+          const label = `${element.label}之${grade.label}`;
+          const classes = ["crystal-quantity"];
+          if (item && itemKey(item) === state.selectedKey) classes.push("selected");
+          if (!matchesSearch(item, crystalContainerId)) classes.push("filtered-out");
+          return `<td><button type="button" class="${classes.join(" ")}" data-item-id="${itemId}" ${item ? `data-key="${itemKey(item)}"` : "disabled"} aria-label="${label}：${quantity}" title="${label} · ${quantity}">${quantity}</button></td>`;
+        }).join("");
+        return `<tr><th scope="row" aria-label="${element.label}" title="${element.label}"><img class="crystal-element-icon" src="assets/crystals/element-${element.key}.png" alt="${element.label}"></th>${quantities}</tr>`;
+      }).join("");
+      return `<section class="bag-container" aria-label="水晶库存">
+        <div class="bag-container-title"><span>水晶</span><span>${items.length}/18</span></div>
+        <table class="crystal-table" aria-label="水晶库存"><thead><tr><th aria-label="属性"></th>${columns}</tr></thead><tbody>${rows}</tbody></table>
+      </section>`;
     }
 
     function renderSlot(containerId, slotIndex, item) {
@@ -968,7 +1079,8 @@
       const containers = currentContainers();
       if (state.activeTab === 0) return [0, 1];
       if (state.activeTab === 1) return [2, 3];
-      if (state.activeTab === 2) {
+      if (state.activeTab === 2) return [0, crystalContainerId];
+      if (state.activeTab === 3) {
         const special = containers.filter(container => container < 0 || container > 3);
         return special.length ? special : [1000];
       }
@@ -978,7 +1090,8 @@
     function activeSummary() {
       if (state.activeTab === 0) return "背包 1-2";
       if (state.activeTab === 1) return "背包 3-4";
-      if (state.activeTab === 2) return "特殊容器";
+      if (state.activeTab === 2) return "背包 1 · 水晶";
+      if (state.activeTab === 3) return "特殊容器";
       return "全部容器";
     }
 
@@ -996,6 +1109,10 @@
     }
 
     function itemLabel(item) {
+      const crystalIndex = Number(item.itemId) - 2;
+      if (Number.isInteger(crystalIndex) && crystalIndex >= 0 && crystalIndex < 18) {
+        return `${crystalElements[crystalIndex % 6].label}之${crystalGrades[Math.floor(crystalIndex / 6)].label}`;
+      }
       return item.itemName || `物品 ${item.itemId}`;
     }
 
@@ -1034,6 +1151,9 @@
     function itemIconUrl(itemId) {
       const numericItemId = Number(itemId);
       if (!Number.isFinite(numericItemId) || numericItemId <= 0) return "";
+      if (Number.isInteger(numericItemId) && numericItemId >= 2 && numericItemId <= 19) {
+        return `assets/crystals/item-${numericItemId}.png`;
+      }
       const iconMap = window.FishXIVItemIconMap || {};
       const iconId = Number(iconMap[String(Math.trunc(numericItemId))]);
       if (!Number.isFinite(iconId) || iconId <= 0) return "";
@@ -1046,7 +1166,7 @@
       if (!item) return false;
       const text = [
         item.itemId,
-        item.itemName,
+        itemLabel(item),
         item.quantity,
         item.flagsText,
         containerLabel(containerId),
@@ -1057,6 +1177,7 @@
     }
 
     function slotsForContainer(containerId) {
+      if (containerId === crystalContainerId) return 18;
       const fromSnapshot = state.snapshot && Array.isArray(state.snapshot.containers)
         ? state.snapshot.containers.find(container => Number(container.id) === containerId)
         : null;

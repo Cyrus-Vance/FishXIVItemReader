@@ -1038,6 +1038,11 @@ namespace FishXIVItemReader.Web
 
         private static int GuessSlotsForContainer(uint containerId, IReadOnlyList<InventoryItemSnapshot> items)
         {
+            if (containerId == (uint)ClientInventoryType.Crystals)
+            {
+                return 18;
+            }
+
             if (containerId <= 3 ||
                 containerId == 4000 ||
                 containerId == 4001 ||
