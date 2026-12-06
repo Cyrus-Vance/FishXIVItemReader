@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -71,6 +72,7 @@ namespace FishXIVItemReader
         private readonly InventoryWebSocketServer inventoryWebSocketServer;
         private readonly OverlayPluginEventBridge overlayPluginEventBridge;
         private readonly PluginUpdateService pluginUpdateService;
+        private readonly HashSet<Version> notifiedUpdateVersions = new HashSet<Version>();
         private readonly object autoReadExecutionGate = new object();
 
         private Label statusLabel;
@@ -1013,9 +1015,10 @@ namespace FishXIVItemReader
             latestUpdateCheckResult = null;
             updateLatestValueLabel.Text = "-";
 
+            PluginUpdateCheckResult result;
             try
             {
-                var result = await pluginUpdateService.CheckAsync(updateCancellation.Token);
+                result = await pluginUpdateService.CheckAsync(updateCancellation.Token);
                 latestUpdateCheckResult = result;
                 updateLatestValueLabel.Text = PluginUpdateService.FormatVersion(result.LatestVersion);
                 updateStatusValueLabel.Text = result.UpdateAvailable
@@ -1028,15 +1031,33 @@ namespace FishXIVItemReader
             catch (OperationCanceledException)
             {
                 updateStatusValueLabel.Text = "已取消。";
+                return;
             }
             catch (Exception)
             {
                 updateStatusValueLabel.Text = "检查更新失败。";
                 SetStatus("检查 FishXIVItemReader 更新失败。");
+                return;
             }
             finally
             {
                 EndUpdateOperation();
+            }
+
+            if (result.UpdateAvailable && notifiedUpdateVersions.Add(result.LatestVersion))
+            {
+                var notification = new TraySlider { ButtonLayout = TraySlider.ButtonLayoutEnum.OneButton };
+                notification.ButtonOK.Text = "更新";
+                notification.ButtonOK.Click += async delegate
+                {
+                    if (pluginInitialized)
+                    {
+                        await DownloadPluginUpdateAsync();
+                    }
+                };
+                notification.ShowTraySlider(
+                    $"{PluginTabTitle}发现新版本 {PluginUpdateService.FormatVersion(result.LatestVersion)}，点击下方按钮可以开始更新",
+                    PluginTabTitle);
             }
         }
 
